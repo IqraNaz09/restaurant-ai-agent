@@ -1,2 +1,3 @@
 complaint_id,order_id,description,status,created_atCMP-4F2CCBC8,ORD-4D48B91F,Test complaint for assignment,Pending Review,2026-12-25 21:54:22
 CMP-F33166E8,ORD-4D48B91F,Food arrived cold.,Pending Review,2026-12-25 22:03:03
+CMP-C4E03E8B,ORD-4D48B91F,Chicken biryani was delivered cold.,Pending Review,2026-12-25 22:52:21

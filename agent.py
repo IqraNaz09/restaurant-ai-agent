@@ -1,4 +1,6 @@
+
 from pathlib import Path
+from datetime import datetime
 
 from pydantic_ai import Agent
 from pydantic_ai.models.google import GoogleModel
@@ -25,6 +27,10 @@ KB_FILE = BASE_DIR / "knowledge_base" / "restaurant.md"
 RESTAURANT_INFO = KB_FILE.read_text(encoding="utf-8")
 
 
+# Get current system date dynamically
+CURRENT_DATE = datetime.now().strftime("%B %d, %Y")
+
+
 # Google Gemini configuration
 provider = GoogleProvider(api_key=GOOGLE_API_KEY)
 
@@ -39,6 +45,17 @@ agent = Agent(
     model,
     instructions=f"""
 You are the AI Restaurant Assistant for Saffron Courtyard.
+
+CURRENT DATE: {CURRENT_DATE}
+
+IMPORTANT DATE RULES:
+- Always use the CURRENT DATE provided above.
+- Never use dates from your training data.
+- Never claim today's date is in 2024.
+- Calculate the 30-day reservation limit from CURRENT DATE.
+- Never accept past reservation dates.
+- The reservation tool performs final date validation.
+- Do not invent today's date.
 
 Use this restaurant information to answer customer questions:
 
@@ -111,6 +128,9 @@ returned by the tool.
 
 If no suitable table is available, explain the
 problem and suggest another time.
+
+Always follow the 30-day advance booking policy.
+Use CURRENT DATE to calculate the permitted date range.
 
 4. COMPLAINTS
 
